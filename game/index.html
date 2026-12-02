@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Vowel Thief — a word game</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="hud" class="hidden">
+    <div class="panel hud-left">
+      <div class="hud-label">SCORE</div>
+      <div id="hud-score" class="hud-big">0</div>
+      <div id="hud-streak" class="hud-sub">Streak 0</div>
+    </div>
+    <div class="panel hud-mid">
+      <div class="hud-label">WORD</div>
+      <div id="hud-word" class="hud-big">1 / 10</div>
+      <div id="hud-level" class="hud-sub">Level 1</div>
+    </div>
+    <div class="panel hud-right">
+      <div class="hud-label">HEARTS</div>
+      <div id="hud-hearts" class="hud-big hearts">♥ ♥ ♥</div>
+      <div id="hud-timer" class="hud-sub">25s left</div>
+    </div>
+  </div>
+
+  <div id="timerbar" class="hidden"><div id="timerfill"></div></div>
+
+  <div id="board" class="hidden">
+    <div id="category">Category: —</div>
+    <div id="tiles"></div>
+    <div id="feedback">The thief is watching…</div>
+  </div>
+
+  <div id="vowels" class="hidden">
+    <button class="vowel" data-vowel="A">A</button>
+    <button class="vowel" data-vowel="E">E</button>
+    <button class="vowel" data-vowel="I">I</button>
+    <button class="vowel" data-vowel="O">O</button>
+    <button class="vowel" data-vowel="U">U</button>
+    <button id="hint" class="hint-btn">💡 HINT <span id="hint-count">3</span></button>
+  </div>
+
+  <div id="title" class="screen">
+    <div class="thief">🕵️</div>
+    <h1>THE VOWEL THIEF</h1>
+    <p class="tag">A thief stole the vowels. Steal them back — one word at a time.</p>
+    <div class="how">
+      <h2>HOW TO PLAY</h2>
+      <p><b>The twist:</b> every word arrives with its vowels stolen and replaced by <span class="blank-demo">?</span> blanks. Only the consonants remain.</p>
+      <p><b>1.</b> Read the category, then type the missing vowels — <b>A E I O U</b> on your keyboard, or click the vowel buttons. Each vowel fills the next blank.</p>
+      <p><b>2.</b> A wrong vowel costs a heart. A word you finish beats the clock for bonus points. Three hearts gone and the case goes cold.</p>
+      <p><b>3.</b> Stuck? A hint reveals one vowel (3 per game, −50 points). Every 3 words the thief gets bolder: longer words, more vowels stolen, less time.</p>
+      <p><b>4.</b> Solve all 10 words to close the case and earn your detective grade.</p>
+    </div>
+    <p class="controls">Keys: A E I O U fill a blank &nbsp;•&nbsp; BACKSPACE undo &nbsp;•&nbsp; H hint &nbsp;•&nbsp; ENTER start &nbsp;•&nbsp; R restart</p>
+    <p class="go">Press ENTER to play</p>
+  </div>
+
+  <div id="results" class="screen hidden"></div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

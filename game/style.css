@@ -1,0 +1,229 @@
+/* The Vowel Thief — a cosy night-detective look: deep indigo, warm amber, cream tiles. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: #17132b;
+  font-family: "Trebuchet MS", Verdana, sans-serif;
+  color: #f4ead8;
+  overflow: hidden;
+}
+#stage {
+  position: relative;
+  width: 1280px;
+  height: 720px;
+  margin: 0 auto;
+  background:
+    radial-gradient(ellipse at 50% 0%, #2c2352 0%, #17132b 62%);
+  overflow: hidden;
+}
+.hidden { display: none !important; }
+
+/* ---- HUD ---- */
+#hud {
+  display: flex;
+  justify-content: space-between;
+  padding: 18px 28px 0;
+}
+.panel {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(245, 185, 66, 0.45);
+  border-radius: 12px;
+  padding: 10px 18px;
+  min-width: 190px;
+  text-align: center;
+}
+.hud-label { font-size: 12px; letter-spacing: 3px; color: #f5b942; }
+.hud-big { font-size: 30px; font-weight: bold; line-height: 1.15; }
+.hud-sub { font-size: 15px; color: #cdbfa5; }
+.hearts { color: #ff6b6b; letter-spacing: 4px; }
+
+#timerbar {
+  height: 10px;
+  margin: 14px 28px 0;
+  background: rgba(255, 255, 255, 0.10);
+  border-radius: 5px;
+  overflow: hidden;
+}
+#timerfill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #f5b942, #ff8c42);
+  border-radius: 5px;
+  transition: width 0.2s linear;
+}
+#timerfill.low { background: linear-gradient(90deg, #ff6b6b, #ff3b3b); }
+
+/* ---- board ---- */
+#board { text-align: center; margin-top: 26px; }
+#category {
+  display: inline-block;
+  font-size: 18px;
+  letter-spacing: 1px;
+  color: #17132b;
+  background: #f5b942;
+  border-radius: 20px;
+  padding: 6px 20px;
+  font-weight: bold;
+}
+#tiles {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 30px 0 22px;
+  min-height: 84px;
+}
+.tile {
+  width: 72px;
+  height: 84px;
+  line-height: 84px;
+  font-size: 44px;
+  font-weight: bold;
+  text-align: center;
+  border-radius: 12px;
+  background: #f4ead8;
+  color: #17132b;
+  border-bottom: 5px solid #b8a888;
+}
+.tile.blank {
+  background: #2c2352;
+  color: #f5b942;
+  border: 2px dashed #f5b942;
+  border-bottom: 5px solid #f5b942;
+}
+.tile.filled {
+  background: #ffe9a8;
+  color: #17132b;
+  border-bottom: 5px solid #f5b942;
+  animation: pop 0.25s ease;
+}
+.tile.solved {
+  background: #7ec850;
+  color: #12300a;
+  border-bottom: 5px solid #4c9a2a;
+}
+.tile.wrong { animation: shake 0.3s ease; background: #ff6b6b; color: #fff; }
+@keyframes pop { 0% { transform: scale(0.85); } 60% { transform: scale(1.08); } 100% { transform: scale(1); } }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-7px); }
+  75% { transform: translateX(7px); }
+}
+#feedback { font-size: 22px; min-height: 30px; color: #e8dcc0; }
+#feedback.good { color: #8fe07a; }
+#feedback.bad { color: #ff8a8a; }
+
+/* ---- vowel buttons ---- */
+#vowels {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 26px;
+}
+.vowel {
+  width: 84px;
+  height: 84px;
+  font-size: 38px;
+  font-weight: bold;
+  font-family: inherit;
+  color: #17132b;
+  background: #f5b942;
+  border: none;
+  border-bottom: 6px solid #b97f16;
+  border-radius: 14px;
+  cursor: pointer;
+}
+.vowel:hover { background: #ffd166; }
+.vowel:active { transform: translateY(3px); border-bottom-width: 3px; }
+.vowel:disabled { background: #5a5470; color: #8f88a8; border-bottom-color: #3c3654; cursor: default; }
+.hint-btn {
+  width: auto;
+  min-width: 150px;
+  height: 84px;
+  padding: 0 18px;
+  font-size: 20px;
+  font-weight: bold;
+  font-family: inherit;
+  color: #f4ead8;
+  background: #6c5ce7;
+  border: none;
+  border-bottom: 6px solid #4633b8;
+  border-radius: 14px;
+  cursor: pointer;
+}
+.hint-btn:hover { background: #7d6df0; }
+.hint-btn:disabled { background: #5a5470; color: #8f88a8; border-bottom-color: #3c3654; cursor: default; }
+
+/* ---- screens ---- */
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: rgba(23, 19, 43, 0.82);
+  padding: 24px 90px;
+}
+.thief { font-size: 64px; }
+h1 { font-size: 56px; letter-spacing: 4px; color: #f5b942; margin: 6px 0 4px; }
+.tag { font-size: 20px; color: #e8dcc0; margin-bottom: 18px; }
+.how {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(245, 185, 66, 0.45);
+  border-radius: 14px;
+  padding: 16px 26px;
+  text-align: left;
+  font-size: 17px;
+  line-height: 1.5;
+  max-width: 880px;
+}
+.how h2 { font-size: 16px; letter-spacing: 3px; color: #f5b942; margin-bottom: 8px; }
+.how p { margin-bottom: 8px; }
+.blank-demo {
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  line-height: 26px;
+  text-align: center;
+  background: #2c2352;
+  color: #f5b942;
+  border: 2px dashed #f5b942;
+  border-radius: 6px;
+  font-weight: bold;
+}
+.controls { font-size: 16px; color: #cdbfa5; margin-top: 16px; }
+.go {
+  font-size: 24px;
+  font-weight: bold;
+  color: #f5b942;
+  margin-top: 14px;
+  animation: blink 1.4s infinite;
+}
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+/* ---- results ---- */
+#results h1 { font-size: 48px; }
+.grade {
+  font-size: 110px;
+  font-weight: bold;
+  line-height: 1;
+  color: #f5b942;
+  text-shadow: 0 0 30px rgba(245, 185, 66, 0.5);
+  margin: 8px 0;
+}
+.stats {
+  display: flex;
+  gap: 16px;
+  margin: 12px 0 6px;
+}
+.stat {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(245, 185, 66, 0.45);
+  border-radius: 12px;
+  padding: 12px 22px;
+  min-width: 150px;
+}
+.stat .num { font-size: 32px; font-weight: bold; }
+.stat .lbl { font-size: 13px; letter-spacing: 2px; color: #cdbfa5; }
+.result-note { font-size: 19px; color: #e8dcc0; margin: 8px 0 4px; max-width: 760px; }
